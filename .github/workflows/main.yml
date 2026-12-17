@@ -51,6 +51,12 @@ jobs:
       matrix:
         os: ['ubuntu-latest', 'macos-latest', 'windows-latest']
         python-version: ['3.11', '3.12', '3.13', '3.14']
+        include:
+          - os: ubuntu-latest
+            python-version: '3.11'
+            coverage: true
+          - python-version: '3.14'
+            coverage: true
 
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v6
@@ -66,8 +72,13 @@ jobs:
         with:
           just-version: "1.43.1"
       - name: Run end-to-end tests
+        if: ${{ !matrix.coverage }}
+        run: just test --no-cov
+
+      - name: Run tests with coverage
+        if: matrix.coverage
         run: just test
 
       - name: Upload coverage reports of tests.
-        if: runner.os == 'Linux' && matrix.python-version == '3.11'
+        if: matrix.coverage
         uses: codecov/codecov-action@303a32d7a59b442fa8d48b6a1cc6825c09c847a5 # v7.1.1
