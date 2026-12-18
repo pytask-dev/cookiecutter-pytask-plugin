@@ -4,8 +4,8 @@ install:
 
 # Run end-to-end tests
 # Keep parity with the previous CI behavior.
-test:
-    uv run --group test pytest tests -m end_to_end --cov=./ --cov-report=xml -n auto
+test *FLAGS:
+    uv run --group test pytest tests -m end_to_end --cov=./ --cov-report=xml -n auto {{FLAGS}}
 
 # Run type checking
 typing:
