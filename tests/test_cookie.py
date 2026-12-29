@@ -23,9 +23,6 @@ def _pytask_core_requirement() -> str:
     configured = os.environ.get("PYTASK_CORE_PATH")
     if configured:
         return Path(configured).resolve().as_uri()
-    local_core = ROOT.parent / "pytask"
-    if (local_core / "src" / "pytask" / "__init__.py").is_file():
-        return local_core.resolve().as_uri()
     return PYTASK_CORE_GIT
 
 
