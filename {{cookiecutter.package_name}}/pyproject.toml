@@ -40,7 +40,7 @@ classifiers = [
 
 [project.urls]
 Homepage = "https://github.com/{{ cookiecutter.github_username }}/{{ cookiecutter.package_name }}"
-Changelog = "https://github.com/{{ cookiecutter.github_username }}/{{ cookiecutter.package_name }}/blob/main/CHANGES.md"
+Changelog = "https://github.com/{{ cookiecutter.github_username }}/{{ cookiecutter.package_name }}/blob/main/CHANGELOG.md"
 Documentation = "https://github.com/{{ cookiecutter.github_username }}/{{ cookiecutter.package_name }}"
 Github = "https://github.com/{{ cookiecutter.github_username }}/{{ cookiecutter.package_name }}"
 Tracker = "https://github.com/{{ cookiecutter.github_username }}/{{ cookiecutter.package_name }}/issues"
@@ -49,20 +49,11 @@ Tracker = "https://github.com/{{ cookiecutter.github_username }}/{{ cookiecutter
 {{ cookiecutter.__package_name }} = "{{ cookiecutter.__package_name }}.plugin"
 
 [tool.uv.build-backend]
-source-include = ["CHANGES.md"]
+source-include = ["CHANGELOG.md"]
 
 [dependency-groups]
 docs = [
-    "furo",
-    "ipython",
-    "myst-parser",
-    "nbsphinx",
-    "sphinx",
-    "sphinx-click",
-    "sphinx-copybutton",
-    "sphinx-design>=0.3",
-    "sphinx-toolbox",
-    "sphinxext-opengraph",
+    "zensical>=0.0.23",
 ]
 test = [
     "pytest",

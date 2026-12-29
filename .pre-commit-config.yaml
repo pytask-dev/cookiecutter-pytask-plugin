@@ -65,7 +65,7 @@ repos:
     rev: 1.0.0
     hooks:
     -   id: mdformat
-        additional_dependencies: [mdformat-myst]
+        additional_dependencies: [mdformat-mkdocs]
         args: [--wrap, "88"]
         files: (docs/.)
 -   repo: https://github.com/codespell-project/codespell
