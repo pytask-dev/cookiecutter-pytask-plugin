@@ -5,6 +5,9 @@ in reverse chronological order.
 
 ## Unreleased
 
+- {pull}`68` updates generated plugins to the schema-first configuration and CLI API
+  from pytask 0.8, requires `pytask>=0.8.0`, and uses canonical `[tool.pytask]`
+  configuration.
 - {pull}`59` migrates generated plugin metadata to `pyproject.toml`, removes redundant
   `setup.cfg` files, and provides an importable plugin hook module. Generated plugins
   use `uv_build` and a static initial version of `0.1.0` instead of SCM versioning.
