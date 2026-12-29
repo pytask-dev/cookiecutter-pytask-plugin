@@ -31,3 +31,9 @@ Q: Why are the source files nested in `src/<{{ cookiecutter.__package_name }}>`?
 A: This is called the src layout. This
 [article by Hynek Schlawack](https://hynek.me/articles/testing-packaging/) discusses the
 advantages of this layout in detail.
+
+## Changes
+
+Consult the
+[release notes](https://cookiecutter-pytask-plugin.readthedocs.io/en/latest/changelog.html)
+to find out about what is new.

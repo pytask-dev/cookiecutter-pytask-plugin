@@ -31,23 +31,14 @@ content-type = "text/markdown"
 text = "MIT"
 
 [project.urls]
-Changelog = "https://github.com/pytask-dev/cookiecutter-pytask-plugin/blob/main/CHANGELOG.md"
+Changelog = "https://cookiecutter-pytask-plugin.readthedocs.io/en/latest/changelog.html"
 Documentation = "https://cookiecutter-pytask-plugin.readthedocs.io/en/latest"
 Github = "https://github.com/pytask-dev/cookiecutter-pytask-plugin"
 Tracker = "https://github.com/pytask-dev/cookiecutter-pytask-plugin/issues"
 
 [dependency-groups]
 docs = [
-    "furo",
-    "ipython",
-    "myst-parser",
-    "nbsphinx",
-    "sphinx",
-    "sphinx-autoapi",
-    "sphinx-click",
-    "sphinx-copybutton",
-    "sphinx-panels",
-    "sphinxext-opengraph",
+    "zensical>=0.0.23",
 ]
 test = [
     "cookiecutter",

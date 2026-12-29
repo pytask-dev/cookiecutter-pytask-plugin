@@ -1,4 +1,3 @@
 # Welcome to cookiecutter-pytask-plugin's documentation!
 
-```{include} ../../README.md
-```
+--8<-- "README.md"

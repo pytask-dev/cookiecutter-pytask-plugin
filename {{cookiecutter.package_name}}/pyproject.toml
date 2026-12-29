@@ -53,16 +53,7 @@ source-include = ["CHANGELOG.md"]
 
 [dependency-groups]
 docs = [
-    "furo",
-    "ipython",
-    "myst-parser",
-    "nbsphinx",
-    "sphinx",
-    "sphinx-click",
-    "sphinx-copybutton",
-    "sphinx-design>=0.3",
-    "sphinx-toolbox",
-    "sphinxext-opengraph",
+    "zensical>=0.0.23",
 ]
 test = [
     "pytest",
