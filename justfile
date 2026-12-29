@@ -17,7 +17,11 @@ lint:
 
 # Build docs
 docs:
-    uv run --group docs sphinx-build -n -T -b html -d docs/build/doctrees docs/source docs/build/html
+    uv run --group docs zensical build --strict
+
+# Serve docs with auto-reload
+docs-serve:
+    uv run --group docs zensical serve
 
 # Run all checks
 check: lint typing test
