@@ -11,7 +11,7 @@ import pytest
 # until pytask 0.8 is available from PyPI.
 PYTASK_CORE_GIT = (
     "git+https://github.com/pytask-dev/pytask.git"
-    "@28209e8d6728603c5fd355906d8d6a04e3778d14"
+    "@20ee7faa789a48c5815afddf1ad8008e9f2d2da4"
 )
 
 
