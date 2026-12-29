@@ -5,6 +5,8 @@ in reverse chronological order.
 
 ## Unreleased
 
+- [#71](https://github.com/pytask-dev/cookiecutter-pytask-plugin/pull/71) raises the
+  minimum supported pytask version to 0.7.0.
 - [#59](https://github.com/pytask-dev/cookiecutter-pytask-plugin/pull/59) migrates generated plugin metadata to `pyproject.toml`, removes redundant
   `setup.cfg` files, and provides an importable plugin hook module. Generated plugins
   use `uv_build` and a static initial version of `0.1.0` instead of SCM versioning.
