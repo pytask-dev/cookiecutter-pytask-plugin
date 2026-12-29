@@ -6,8 +6,8 @@ in reverse chronological order.
 ## Unreleased
 
 - [#68](https://github.com/pytask-dev/cookiecutter-pytask-plugin/pull/68) updates generated plugins to the schema-first configuration and CLI API
-  from pytask 0.8 using `schema.for_plugin(...)` with relative keys, typed `OptionKey`
-  and `PluginConfigView` access, and `CliOption` metadata. Generated plugins require
+  from pytask 0.8 using `schema.register(EXAMPLE)`, typed `Option[T]`
+  access, and `CliOption` metadata. Generated plugins require
   `pytask>=0.8.0` and use canonical `[tool.pytask]` configuration.
 
 - [#71](https://github.com/pytask-dev/cookiecutter-pytask-plugin/pull/71) raises the

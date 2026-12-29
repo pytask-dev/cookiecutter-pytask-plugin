@@ -31,7 +31,7 @@ $ pip install {{ cookiecutter.package_name }}
 ## Configuration
 
 The generated plugin registers an example schema-first option with
-`schema.for_plugin("{{ cookiecutter.__package_name }}")` and `CliOption`. Configure the
+`schema.register(EXAMPLE)` and `CliOption`. Configure the
 canonical option in `pyproject.toml`
 
 ```toml
@@ -51,7 +51,7 @@ Inspect the registered schema with
 $ pytask config describe --plugin {{ cookiecutter.__package_name }}
 ```
 
-The plugin reads the typed value with `config.get_value(EXAMPLE)`. Replace the
+The plugin reads the typed value with `config[EXAMPLE]`. Replace the
 example option and hook with your plugin's configuration and runtime logic.
 
 ## Changes
