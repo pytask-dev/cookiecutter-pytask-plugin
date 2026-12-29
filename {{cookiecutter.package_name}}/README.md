@@ -51,7 +51,7 @@ Inspect the registered schema with
 $ pytask config describe --plugin {{ cookiecutter.__package_name }}
 ```
 
-The plugin reads the typed value with `OptionKey` and `PluginConfigView`. Replace the
+The plugin reads the typed value with `config.get_value(EXAMPLE)`. Replace the
 example option and hook with your plugin's configuration and runtime logic.
 
 ## Changes

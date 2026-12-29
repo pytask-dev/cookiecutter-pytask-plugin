@@ -9,7 +9,6 @@ from pytask import CliOption
 from pytask import Config
 from pytask import ConfigSchema
 from pytask import OptionKey
-from pytask import PluginConfigView
 from pytask import hookimpl
 
 PLUGIN_NAMESPACE: Final = "{{ cookiecutter.__package_name }}"
@@ -36,7 +35,6 @@ def pytask_config_schema(schema: ConfigSchema) -> None:
 
 @hookimpl
 def pytask_parse_config(config: Config) -> None:
-    """Read the validated option through a typed plugin configuration view."""
+    """Read the validated option using its typed key."""
     # Replace this example hook with your plugin's runtime logic.
-    view: PluginConfigView = config.for_plugin(PLUGIN_NAMESPACE)
-    _ = view.get_value(EXAMPLE)
+    _ = config.get_value(EXAMPLE)
