@@ -25,7 +25,8 @@ $ cookiecutter https://github.com/pytask-dev/cookiecutter-pytask-plugin
 ```
 
 Generated plugins require pytask 0.8 or newer and demonstrate schema-first configuration
-and CLI options via `schema.register(EXAMPLE)`, typed `Option[T]` access, and `CliOption`.
+and CLI options via `schema.register(EXAMPLE)`, typed `Option[T]` access, and
+`CliOption`.
 
 ## FAQ
 
