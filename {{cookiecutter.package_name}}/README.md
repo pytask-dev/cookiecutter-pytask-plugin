@@ -30,8 +30,9 @@ $ pip install {{ cookiecutter.package_name }}
 
 ## Configuration
 
-The generated plugin registers an example schema-first option. Configure it in
-`pyproject.toml`
+The generated plugin registers an example schema-first option with
+`schema.for_plugin("{{ cookiecutter.__package_name }}")` and `CliOption`. Configure the
+canonical option in `pyproject.toml`
 
 ```toml
 [tool.pytask.plugins.{{ cookiecutter.__package_name }}]
@@ -44,7 +45,14 @@ or pass it to `pytask build`
 $ pytask build --{{ cookiecutter.__package_name | replace("_", "-") }}-example 20
 ```
 
-Replace the example option with your plugin's configuration and CLI options.
+Inspect the registered schema with
+
+```console
+$ pytask config describe --plugin {{ cookiecutter.__package_name }}
+```
+
+The plugin reads the typed value with `OptionKey` and `PluginConfigView`. Replace the
+example option and hook with your plugin's configuration and runtime logic.
 
 ## Changes
 

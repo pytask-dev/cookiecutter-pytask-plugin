@@ -1,18 +1,32 @@
 from __future__ import annotations
 
+import os
 import shutil
 import subprocess
 import sys
+import zipfile
+from pathlib import Path
 
 import pytest
 
 # The generated plugin targets pytask 0.8's schema-first configuration API.
-# Install the unreleased core PR #1156 commit in the isolated test environment
+# Outside the local core checkout, CI can install the unreleased core commit
 # until pytask 0.8 is available from PyPI.
 PYTASK_CORE_GIT = (
     "git+https://github.com/pytask-dev/pytask.git"
     "@20ee7faa789a48c5815afddf1ad8008e9f2d2da4"
 )
+ROOT = Path(__file__).resolve().parents[1]
+
+
+def _pytask_core_requirement() -> str:
+    configured = os.environ.get("PYTASK_CORE_PATH")
+    if configured:
+        return Path(configured).resolve().as_uri()
+    local_core = ROOT.parent / "pytask"
+    if (local_core / "src" / "pytask" / "__init__.py").is_file():
+        return local_core.resolve().as_uri()
+    return PYTASK_CORE_GIT
 
 
 @pytest.mark.end_to_end
@@ -74,6 +88,31 @@ def test_remove_license(cookies):
 
 
 @pytest.mark.end_to_end
+def test_generated_wheel_requires_pytask_0_8(cookies, tmp_path):
+    uv = shutil.which("uv")
+    assert uv is not None
+    result = cookies.bake(extra_context={"package_name": "pytask-template-meta"})
+    assert result.exit_code == 0
+    project_path = tmp_path / "project"
+    shutil.copytree(
+        result.project_path, project_path, ignore=shutil.ignore_patterns(".git")
+    )
+    wheel_dir = tmp_path / "dist"
+    subprocess.run(  # noqa: S603
+        (uv, "build", "--wheel", "--out-dir", str(wheel_dir)),
+        cwd=project_path,
+        check=True,
+    )
+    wheel = next(wheel_dir.glob("*.whl"))
+    with zipfile.ZipFile(wheel) as archive:
+        metadata_name = next(
+            name for name in archive.namelist() if name.endswith(".dist-info/METADATA")
+        )
+        metadata = archive.read(metadata_name).decode("utf-8")
+    assert "Requires-Dist: pytask>=0.8.0" in metadata
+
+
+@pytest.mark.end_to_end
 @pytest.mark.parametrize("license_name", ["MIT", "Not open source"])
 def test_install_generated_plugin(cookies, tmp_path, license_name):
     uv = shutil.which("uv")
@@ -91,8 +130,9 @@ def test_install_generated_plugin(cookies, tmp_path, license_name):
     )
     pyproject_path = project_path / "pyproject.toml"
     pyproject = pyproject_path.read_text()
+    core_requirement = _pytask_core_requirement()
     patched_pyproject = pyproject.replace(
-        '"pytask>=0.8.0"', f'"pytask @ {PYTASK_CORE_GIT}"'
+        '"pytask>=0.8.0"', f'"pytask @ {core_requirement}"'
     )
     assert patched_pyproject != pyproject
     pyproject_path.write_text(patched_pyproject)
@@ -105,7 +145,9 @@ def test_install_generated_plugin(cookies, tmp_path, license_name):
     wheel = next(wheel_dir.glob("*.whl"))
     source = """
 import json
+import tempfile
 from importlib import metadata
+from pathlib import Path
 
 from click.testing import CliRunner
 from pytask import cli
@@ -139,8 +181,12 @@ describe = runner.invoke(
     ],
 )
 assert describe.exit_code == 0, describe.output
-keys = [option["key"] for option in json.loads(describe.output)["options"]]
-assert "plugins.pytask_template_check.example" in keys
+options = json.loads(describe.output)["options"]
+assert [option["key"] for option in options] == [
+    "plugins.pytask_template_check.example"
+]
+assert options[0]["commands"] == ["*"]
+assert options[0]["plugin"] == "pytask_template_check"
 
 show = runner.invoke(
     cli,
@@ -156,6 +202,26 @@ show = runner.invoke(
 )
 assert show.exit_code == 0, show.output
 assert json.loads(show.output)["values"][0]["value"] == 42
+
+with tempfile.TemporaryDirectory() as directory:
+    config_path = Path(directory) / "pyproject.toml"
+    config_path.write_text(
+        "[tool.pytask.plugins.pytask_template_check]\\nexample = 25\\n"
+    )
+    configured = runner.invoke(
+        cli,
+        [
+            "config",
+            "show",
+            "plugins.pytask_template_check.example",
+            "--config",
+            str(config_path),
+            "--format",
+            "json",
+        ],
+    )
+    assert configured.exit_code == 0, configured.output
+    assert json.loads(configured.output)["values"][0]["value"] == 25
 """
     subprocess.run(  # noqa: S603
         (
