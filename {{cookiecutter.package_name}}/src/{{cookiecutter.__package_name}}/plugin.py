@@ -6,8 +6,8 @@ from typing import Final
 
 import click
 from pytask import CliOption
+from pytask import Config
 from pytask import ConfigSchema
-from pytask import LegacyConfigDict
 from pytask import OptionKey
 from pytask import PluginConfigView
 from pytask import hookimpl
@@ -23,7 +23,7 @@ def pytask_config_schema(schema: ConfigSchema) -> None:
     # schema keeps configuration files, -O overrides, and the CLI in sync.
     plugin_schema = schema.for_plugin(PLUGIN_NAMESPACE)
     plugin_schema.add_option(
-        "example",
+        EXAMPLE,
         type=click.IntRange(1, 100),
         default=10,
         help="Example option for {{ cookiecutter.package_name }}.",
@@ -35,7 +35,7 @@ def pytask_config_schema(schema: ConfigSchema) -> None:
 
 
 @hookimpl
-def pytask_parse_config(config: LegacyConfigDict) -> None:
+def pytask_parse_config(config: Config) -> None:
     """Read the validated option through a typed plugin configuration view."""
     # Replace this example hook with your plugin's runtime logic.
     view: PluginConfigView = config.for_plugin(PLUGIN_NAMESPACE)
