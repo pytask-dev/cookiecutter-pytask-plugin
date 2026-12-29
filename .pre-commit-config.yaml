@@ -4,6 +4,7 @@ ci:
 exclude: |
     (?x)^(
         {{cookiecutter.package_name}}/tests/test_import.py
+        {{cookiecutter.package_name}}/tests/test_plugin.py
     )$
 
 repos:
