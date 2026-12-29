@@ -28,6 +28,24 @@ cookiecutter.package_name }}). Install it with
 $ pip install {{ cookiecutter.package_name }}
 ```
 
+## Configuration
+
+The generated plugin registers an example schema-first option. Configure it in
+`pyproject.toml`
+
+```toml
+[tool.pytask.plugins.{{ cookiecutter.__package_name }}]
+example = 20
+```
+
+or pass it to `pytask build`
+
+```console
+$ pytask build --{{ cookiecutter.__package_name | replace("_", "-") }}-example 20
+```
+
+Replace the example option with your plugin's configuration and CLI options.
+
 ## Changes
 
 Consult the [release notes](CHANGES.md) to find out about what is new.

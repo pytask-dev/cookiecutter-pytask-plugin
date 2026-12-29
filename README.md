@@ -24,6 +24,9 @@ Then, set up the template for the new plugin with
 $ cookiecutter https://github.com/pytask-dev/cookiecutter-pytask-plugin
 ```
 
+Generated plugins require pytask 0.8 or newer and demonstrate schema-first configuration
+and CLI options via `pytask_config_schema` and `CliOption`.
+
 ## FAQ
 
 Q: Why are the source files nested in `src/<{{ cookiecutter.__package_name }}>`?

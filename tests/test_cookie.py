@@ -6,6 +6,14 @@ import sys
 
 import pytest
 
+# The generated plugin targets pytask 0.8's schema-first configuration API.
+# Install the unreleased core PR #1156 commit in the isolated test environment
+# until pytask 0.8 is available from PyPI.
+PYTASK_CORE_GIT = (
+    "git+https://github.com/pytask-dev/pytask.git"
+    "@28209e8d6728603c5fd355906d8d6a04e3778d14"
+)
+
 
 @pytest.mark.end_to_end
 def test_bake_project(cookies):
@@ -81,6 +89,13 @@ def test_install_generated_plugin(cookies, tmp_path, license_name):
     shutil.copytree(
         result.project_path, project_path, ignore=shutil.ignore_patterns(".git")
     )
+    pyproject_path = project_path / "pyproject.toml"
+    pyproject = pyproject_path.read_text()
+    patched_pyproject = pyproject.replace(
+        '"pytask>=0.8.0"', f'"pytask @ {PYTASK_CORE_GIT}"'
+    )
+    assert patched_pyproject != pyproject
+    pyproject_path.write_text(patched_pyproject)
     wheel_dir = tmp_path / "dist"
     subprocess.run(  # noqa: S603
         (uv, "build", "--wheel", "--out-dir", str(wheel_dir)),
@@ -89,9 +104,12 @@ def test_install_generated_plugin(cookies, tmp_path, license_name):
     )
     wheel = next(wheel_dir.glob("*.whl"))
     source = """
+import json
 from importlib import metadata
-from pytask import cli
+
 from click.testing import CliRunner
+from pytask import cli
+
 import pytask_template_check
 
 entry_point, = metadata.entry_points(
@@ -100,7 +118,44 @@ entry_point, = metadata.entry_points(
 assert entry_point.load().__name__ == "pytask_template_check.plugin"
 assert metadata.version("pytask-template-check") == "0.1.0"
 assert pytask_template_check.__version__ == metadata.version("pytask-template-check")
-assert CliRunner().invoke(cli, ["--help"]).exit_code == 0
+
+runner = CliRunner()
+help_result = runner.invoke(cli, ["--help"])
+assert help_result.exit_code == 0, help_result.output
+
+build_help = runner.invoke(cli, ["build", "--help"])
+assert build_help.exit_code == 0, build_help.output
+assert "--pytask-template-check-example" in build_help.output
+
+describe = runner.invoke(
+    cli,
+    [
+        "config",
+        "describe",
+        "--plugin",
+        "pytask_template_check",
+        "--format",
+        "json",
+    ],
+)
+assert describe.exit_code == 0, describe.output
+keys = [option["key"] for option in json.loads(describe.output)["options"]]
+assert "plugins.pytask_template_check.example" in keys
+
+show = runner.invoke(
+    cli,
+    [
+        "config",
+        "show",
+        "plugins.pytask_template_check.example",
+        "--override",
+        "plugins.pytask_template_check.example=42",
+        "--format",
+        "json",
+    ],
+)
+assert show.exit_code == 0, show.output
+assert json.loads(show.output)["values"][0]["value"] == 42
 """
     subprocess.run(  # noqa: S603
         (
