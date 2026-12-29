@@ -3,8 +3,7 @@ ci:
 
 exclude: |
     (?x)^(
-        {{cookiecutter.package_name}}/tests/test_import.py
-        {{cookiecutter.package_name}}/tests/test_plugin.py
+        \{\{cookiecutter\.package_name\}\}/tests/test_(import|plugin)\.py
     )$
 
 repos:
