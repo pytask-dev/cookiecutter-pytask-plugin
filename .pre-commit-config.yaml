@@ -4,6 +4,7 @@ ci:
 exclude: |
     (?x)^(
         {{cookiecutter.package_name}}/tests/test_import.py
+        |{{cookiecutter.package_name}}/pyproject.toml
     )$
 
 repos:
@@ -72,7 +73,6 @@ repos:
     rev: 8b391c196c2711a727fc315f8746b2257df46920  # frozen: v1.53.0
     hooks:
     -   id: typos
-        exclude: ^\{\{cookiecutter\.package_name\}\}/pyproject\.toml$
 -   repo: https://github.com/zizmorcore/zizmor-pre-commit
     rev: c7d31dc612dffdd4d3b2f2b88b9660d3ab057ee8  # frozen: v1.33.1
     hooks:
