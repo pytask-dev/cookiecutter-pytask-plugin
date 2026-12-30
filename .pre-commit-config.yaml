@@ -4,6 +4,7 @@ ci:
 exclude: |
     (?x)^(
         {{cookiecutter.package_name}}/tests/test_import.py
+        |{{cookiecutter.package_name}}/pyproject.toml
     )$
 
 repos:
@@ -12,6 +13,7 @@ repos:
     hooks:
     -   id: check-added-large-files
         args: ['--maxkb=25']
+        exclude: ^uv\.lock$
     -   id: check-case-conflict
     -   id: check-merge-conflict
     -   id: check-vcs-permalinks
@@ -45,6 +47,14 @@ repos:
     -   id: ruff-format
         args: [hooks, tests]
         pass_filenames: false
+-   repo: https://github.com/astral-sh/uv-pre-commit
+    rev: a4082238db3c89d91d857df2399780762c2cdf73  # frozen: 0.13.13
+    hooks:
+    -   id: uv-lock
+-   repo: https://github.com/tox-dev/pyproject-fmt
+    rev: 6047d757bd7d8cf96bb6abdad75b15edd93f489b  # frozen: v2.31.4
+    hooks:
+    -   id: pyproject-fmt
 -   repo: https://github.com/econchick/interrogate
     rev: a6268877efd41a21197445cc04cbf28f9c6facba  # frozen: 1.7.0
     hooks:
