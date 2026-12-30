@@ -28,16 +28,11 @@ repos:
     -   id: python-use-type-annotations
     -   id: text-unicode-replacement-char
 -   repo: https://github.com/astral-sh/ruff-pre-commit
-    rev: 0839f92796ae388643a08a21640a029b322be5c2  # frozen: v0.15.2
+    rev: 9026c9127e153371d7a78dfcb0c45ae2046a3d10  # frozen: v0.17.6
     hooks:
-    -   id: ruff
+    -   id: ruff-check
         args: [--fix]
     -   id: ruff-format
--   repo: https://github.com/dosisod/refurb
-    rev: 2fd5fe077fd4f5261a417da21e120e148259e303  # frozen: v2.3.0
-    hooks:
-    -   id: refurb
-        args: [--ignore, FURB126]
 -   repo: https://github.com/econchick/interrogate
     rev: a6268877efd41a21197445cc04cbf28f9c6facba  # frozen: 1.7.0
     hooks:
@@ -51,10 +46,10 @@ repos:
         additional_dependencies: [mdformat-gfm]
         args: [--wrap, "88"]
         files: (README\.md)
--   repo: https://github.com/codespell-project/codespell
-    rev: 63c8f8312b7559622c0d82815639671ae42132ac  # frozen: v2.4.1
+-   repo: https://github.com/crate-ci/typos
+    rev: 8b391c196c2711a727fc315f8746b2257df46920  # frozen: v1.53.0
     hooks:
-    -   id: codespell
+    -   id: typos
 -   repo: https://github.com/zizmorcore/zizmor-pre-commit
     rev: c7d31dc612dffdd4d3b2f2b88b9660d3ab057ee8  # frozen: v1.33.1
     hooks:
