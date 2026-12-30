@@ -1,19 +1,17 @@
 from __future__ import annotations
 
-from pytask import ConfigSchema
+from pytask import ExitCode
+from pytask import build
 
 from {{ cookiecutter.__package_name }} import plugin
 
 
-def test_plugin_registers_canonical_option():
-    schema = ConfigSchema()
-    plugin.pytask_config_schema(schema)
+def test_plugin_registers_canonical_option(tmp_path):
+    session = build(paths=tmp_path)
+    assert session.exit_code == ExitCode.OK
+    assert session.config[plugin.EXAMPLE] == 10
 
-    key = "plugins.{{ cookiecutter.__package_name }}.example"
-    spec = schema.get(key)
-    assert spec is not None
-    assert spec.default == 10
-    assert spec.plugin == "{{ cookiecutter.__package_name }}"
-    assert spec.commands == ("*",)
-    assert spec.cli is not None
-    assert plugin.EXAMPLE.key == key
+
+def test_invalid_example_is_rejected(tmp_path):
+    session = build(paths=tmp_path, **{plugin.EXAMPLE.key: 101})
+    assert session.exit_code == ExitCode.CONFIGURATION_FAILED

@@ -2,23 +2,24 @@
 
 from __future__ import annotations
 
+from typing import Annotated
 from typing import Final
 
 import click
+from msgspec import Meta
 from pytask import Config
 from pytask import ConfigSchema
 from pytask import Option
 from pytask import hookimpl
 
 PLUGIN_NAMESPACE: Final = "{{ cookiecutter.__package_name }}"
-EXAMPLE = Option[int](
+EXAMPLE = Option[Annotated[int, Meta(ge=1, le=100)]](
     f"plugins.{PLUGIN_NAMESPACE}.example",
-    converter=click.IntRange(1, 100),
     default=10,
     help="Example option for {{ cookiecutter.package_name }}.",
     cli=click.Option(
         ["--{{ cookiecutter.__package_name | replace('_', '-') }}-example"],
-        metavar="INTEGER",
+        type=int,
     ),
 )
 
