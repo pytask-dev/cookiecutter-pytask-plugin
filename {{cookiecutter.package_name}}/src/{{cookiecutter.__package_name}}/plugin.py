@@ -13,7 +13,7 @@ from pytask import hookimpl
 PLUGIN_NAMESPACE: Final = "{{ cookiecutter.__package_name }}"
 EXAMPLE = Option[int](
     f"plugins.{PLUGIN_NAMESPACE}.example",
-    type=click.IntRange(1, 100),
+    converter=click.IntRange(1, 100),
     default=10,
     help="Example option for {{ cookiecutter.package_name }}.",
     cli=click.Option(
