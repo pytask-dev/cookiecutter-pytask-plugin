@@ -31,7 +31,7 @@ $ pip install {{ cookiecutter.package_name }}
 ## Configuration
 
 The generated plugin registers an example schema-first option with
-`schema.register(EXAMPLE)` and `CliOption`. Configure the
+`schema.register(EXAMPLE)` and `click.Option`. Configure the
 canonical option in `pyproject.toml`
 
 ```toml

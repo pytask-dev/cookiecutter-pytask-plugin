@@ -5,7 +5,6 @@ from __future__ import annotations
 from typing import Final
 
 import click
-from pytask import CliOption
 from pytask import Config
 from pytask import ConfigSchema
 from pytask import Option
@@ -17,8 +16,8 @@ EXAMPLE = Option[int](
     type=click.IntRange(1, 100),
     default=10,
     help="Example option for {{ cookiecutter.package_name }}.",
-    cli=CliOption(
-        "--{{ cookiecutter.__package_name | replace('_', '-') }}-example",
+    cli=click.Option(
+        ["--{{ cookiecutter.__package_name | replace('_', '-') }}-example"],
         metavar="INTEGER",
     ),
 )
