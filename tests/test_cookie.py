@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import os
+import re
 import shutil
 import subprocess
 import sys
@@ -24,6 +25,40 @@ def _pytask_core_requirement() -> str:
     if configured:
         return Path(configured).resolve().as_uri()
     return PYTASK_CORE_GIT
+
+
+_HOOK_REPO_RE = re.compile(r"^\s*-\s+repo:\s+(\S+)")
+_HOOK_REV_RE = re.compile(r"^\s*rev:\s+(\S+)")
+
+
+def _pre_commit_revs(path):
+    revs = {}
+    repo = None
+    for line in path.read_text(encoding="utf-8").splitlines():
+        if match := _HOOK_REPO_RE.match(line):
+            repo = match.group(1)
+        elif (match := _HOOK_REV_RE.match(line)) and repo not in (
+            None,
+            "local",
+            "meta",
+        ):
+            revs[repo] = match.group(1)
+    return revs
+
+
+def test_template_pre_commit_hooks_match_root():
+    root_revs = _pre_commit_revs(ROOT / ".pre-commit-config.yaml")
+    template_revs = _pre_commit_revs(
+        ROOT / "{{cookiecutter.package_name}}" / ".pre-commit-config.yaml"
+    )
+    shared = root_revs.keys() & template_revs.keys()
+    assert shared
+    mismatches = {
+        repo: (root_revs[repo], template_revs[repo])
+        for repo in shared
+        if root_revs[repo] != template_revs[repo]
+    }
+    assert mismatches == {}
 
 
 @pytest.mark.end_to_end
