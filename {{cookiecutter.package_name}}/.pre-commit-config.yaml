@@ -33,11 +33,6 @@ repos:
     -   id: ruff-check
         args: [--fix]
     -   id: ruff-format
--   repo: https://github.com/dosisod/refurb
-    rev: 0dbb127465ca9398b6c89c32a7fd86d78ca755c4  # frozen: v2.3.1
-    hooks:
-    -   id: refurb
-        args: [--ignore, FURB126]
 -   repo: https://github.com/econchick/interrogate
     rev: a6268877efd41a21197445cc04cbf28f9c6facba  # frozen: 1.7.0
     hooks:
