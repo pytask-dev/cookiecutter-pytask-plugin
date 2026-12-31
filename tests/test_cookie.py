@@ -15,12 +15,13 @@ import pytest
 # until pytask 0.8 is available from PyPI.
 PYTASK_CORE_GIT = (
     "git+https://github.com/pytask-dev/pytask.git"
-    "@0967f2994523841a953c8aa36c3a5977ee22e76b"
+    "@b2228086513825b45b342db63755c07aaf273143"
 )
 ROOT = Path(__file__).resolve().parents[1]
 
 
 def _pytask_core_requirement() -> str:
+    """Use a local checkout when requested, otherwise test the pinned core revision."""
     configured = os.environ.get("PYTASK_CORE_PATH")
     if configured:
         return Path(configured).resolve().as_uri()
@@ -32,6 +33,7 @@ _HOOK_REV_RE = re.compile(r"^\s*rev:\s+(\S+)")
 
 
 def _pre_commit_revs(path):
+    """Read the pinned revision of each remote hook repository."""
     revs = {}
     repo = None
     for line in path.read_text(encoding="utf-8").splitlines():
@@ -47,6 +49,7 @@ def _pre_commit_revs(path):
 
 
 def test_template_pre_commit_hooks_match_root():
+    """Keep shared hook versions aligned with the template repository."""
     root_revs = _pre_commit_revs(ROOT / ".pre-commit-config.yaml")
     template_revs = _pre_commit_revs(
         ROOT / "{{cookiecutter.package_name}}" / ".pre-commit-config.yaml"
@@ -121,6 +124,7 @@ def test_remove_license(cookies):
 
 @pytest.mark.end_to_end
 def test_generated_wheel_requires_pytask_0_8(cookies, tmp_path):
+    """Check the published dependency before substituting the development build."""
     uv = shutil.which("uv")
     assert uv is not None
     result = cookies.bake(extra_context={"package_name": "pytask-template-meta"})
@@ -147,6 +151,7 @@ def test_generated_wheel_requires_pytask_0_8(cookies, tmp_path):
 @pytest.mark.end_to_end
 @pytest.mark.parametrize("license_name", ["MIT", "Not open source"])
 def test_install_generated_plugin(cookies, tmp_path, license_name):
+    """Install a generated plugin and exercise its CLI and configuration schema."""
     uv = shutil.which("uv")
     assert uv is not None
     result = cookies.bake(
