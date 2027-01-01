@@ -15,7 +15,7 @@ import pytest
 # until pytask 0.8 is available from PyPI.
 PYTASK_CORE_GIT = (
     "git+https://github.com/pytask-dev/pytask.git"
-    "@052e316f59ac236bb04a35ad766b929166047031"
+    "@46c04822c45767194f633fca96b5c312666c7150"
 )
 ROOT = Path(__file__).resolve().parents[1]
 
