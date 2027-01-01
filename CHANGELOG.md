@@ -5,6 +5,13 @@ in reverse chronological order.
 
 ## Unreleased
 
+- [#68](https://github.com/pytask-dev/cookiecutter-pytask-plugin/pull/68) updates the configuration registration API and deprecated aliases.
+
+- [#68](https://github.com/pytask-dev/cookiecutter-pytask-plugin/pull/68) updates generated plugins to the schema-first configuration and CLI API
+  from pytask 0.8 using `schema.register(EXAMPLE)`, typed `Option[T]`
+  access, and `click.Option` metadata. Generated plugins require
+  `pytask>=0.8.0` and use canonical `[tool.pytask]` configuration.
+
 - [#71](https://github.com/pytask-dev/cookiecutter-pytask-plugin/pull/71) raises the
   minimum supported pytask version to 0.7.0.
 - [#59](https://github.com/pytask-dev/cookiecutter-pytask-plugin/pull/59) migrates generated plugin metadata to `pyproject.toml`, removes redundant

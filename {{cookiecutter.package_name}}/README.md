@@ -28,6 +28,32 @@ cookiecutter.package_name }}). Install it with
 $ pip install {{ cookiecutter.package_name }}
 ```
 
+## Configuration
+
+The generated plugin registers an example schema-first option with
+`schema.register(EXAMPLE)` and `click.Option`. Configure the
+canonical option in `pyproject.toml`
+
+```toml
+[tool.pytask.plugins.{{ cookiecutter.__package_name }}]
+example = 20
+```
+
+or pass it to `pytask build`
+
+```console
+$ pytask build --{{ cookiecutter.__package_name | replace("_", "-") }}-example 20
+```
+
+Inspect the registered schema with
+
+```console
+$ pytask config describe --plugin {{ cookiecutter.__package_name }}
+```
+
+The plugin reads the typed value with `config[EXAMPLE]`. Replace the
+example option and hook with your plugin's configuration and runtime logic.
+
 ## Changes
 
 Consult the [release notes](CHANGELOG.md) to find out about what is new.
