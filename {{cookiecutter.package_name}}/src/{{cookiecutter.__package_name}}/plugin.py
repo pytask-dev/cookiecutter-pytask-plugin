@@ -25,7 +25,7 @@ EXAMPLE = Option[Annotated[int, Meta(ge=1, le=100)]](
 
 
 @hookimpl
-def pytask_config_schema(schema: ConfigSchema) -> None:
+def pytask_register_config_options(schema: ConfigSchema) -> None:
     """Register configuration options for {{ cookiecutter.package_name }}."""
     schema.register(EXAMPLE)
 
